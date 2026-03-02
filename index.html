@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>XO Game</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #1f1f2e;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+#status {
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 110px);
+    grid-template-rows: repeat(3, 110px);
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.cell {
+    background: #2f2f44;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 48px;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.cell:hover {
+    background: #3d3d5c;
+}
+
+button {
+    padding: 8px 15px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #ff4757;
+    color: white;
+}
+
+button:hover {
+    background: #ff2e43;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>XO Game</h1>
+    <div id="status">Player X's Turn</div>
+
+    <div class="board">
+        <div class="cell" onclick="playMove(0)"></div>
+        <div class="cell" onclick="playMove(1)"></div>
+        <div class="cell" onclick="playMove(2)"></div>
+        <div class="cell" onclick="playMove(3)"></div>
+        <div class="cell" onclick="playMove(4)"></div>
+        <div class="cell" onclick="playMove(5)"></div>
+        <div class="cell" onclick="playMove(6)"></div>
+        <div class="cell" onclick="playMove(7)"></div>
+        <div class="cell" onclick="playMove(8)"></div>
+    </div>
+
+    <button onclick="resetGame()">Restart Game</button>
+</div>
+
+<script>
+let board = ["", "", "", "", "", "", "", "", ""];
+let currentPlayer = "X";
+let gameActive = true;
+
+const statusText = document.getElementById("status");
+const cells = document.querySelectorAll(".cell");
+
+const winPatterns = [
+    [0,1,2], [3,4,5], [6,7,8],
+    [0,3,6], [1,4,7], [2,5,8],
+    [0,4,8], [2,4,6]
+];
+
+function playMove(index) {
+    if (board[index] !== "" || !gameActive) return;
+
+    board[index] = currentPlayer;
+    cells[index].textContent = currentPlayer;
+
+    checkWinner();
+}
+
+function checkWinner() {
+    for (let pattern of winPatterns) {
+        let [a, b, c] = pattern;
+
+        if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+            statusText.textContent = "Player " + currentPlayer + " Wins! 🎉";
+            gameActive = false;
+            return;
+        }
+    }
+
+    if (!board.includes("")) {
+        statusText.textContent = "It's a Draw! 🤝";
+        gameActive = false;
+        return;
+    }
+
+    currentPlayer = currentPlayer === "X" ? "O" : "X";
+    statusText.textContent = "Player " + currentPlayer + "'s Turn";
+}
+
+function resetGame() {
+    board = ["", "", "", "", "", "", "", "", ""];
+    currentPlayer = "X";
+    gameActive = true;
+    statusText.textContent = "Player X's Turn";
+
+    cells.forEach(cell => cell.textContent = "");
+}
+</script>
+
+</body>
+</html>
